@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rewa Payroll</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><i data-lucide="wallet-cards"></i></div>
+      <div><strong>Rewa</strong><span>Employee payroll</span></div>
+    </div>
+    <select id="monthSelect" class="month-select" aria-label="Payroll month"></select>
+  </header>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-view="payroll"><i data-lucide="clipboard-list"></i>Payroll</button>
+    <button class="tab" data-view="employees"><i data-lucide="users"></i>Employees</button>
+    <button class="tab" data-view="history"><i data-lucide="history"></i>History</button>
+  </nav>
+
+  <main>
+    <div class="page-heading">
+      <div><h1 id="pageTitle">Payroll</h1><p id="pageSubtitle">Enter each employee's days worked.</p></div>
+      <button class="primary-btn" id="headerAction"><i data-lucide="save"></i><span>Save payroll</span></button>
+    </div>
+
+    <section class="stats" id="stats">
+      <article class="stat"><p>Monthly payroll</p><strong class="teal" id="totalPayroll">UGX 0</strong><span id="employeeCountText">0 employees</span></article>
+      <article class="stat"><p>Days worked</p><strong id="totalDays">0</strong><span>Across the team</span></article>
+      <article class="stat"><p>Unpaid balance</p><strong id="unpaidBalance">UGX 0</strong><span>Awaiting payout</span></article>
+    </section>
+
+    <section class="payroll-layout" id="payrollView">
+      <div id="employeeList" class="employee-list"></div>
+      <aside class="summary-card">
+        <div class="summary-head"><div><h2>Payout summary</h2><p id="summaryMonth"></p></div><span id="statusBadge" class="status">Pending</span></div>
+        <div class="summary-lines">
+          <div><span>Employees on payroll</span><strong id="summaryEmployees">0</strong></div>
+          <div><span>Days logged</span><strong id="summaryDays">0 days</strong></div>
+          <div><span>Gross pay</span><strong id="summaryGross">UGX 0</strong></div>
+        </div>
+        <div class="net"><span>Net payable</span><strong id="netPay">UGX 0</strong></div>
+        <div class="summary-actions">
+          <button class="primary-btn" id="markPaid"><i data-lucide="check"></i>Mark as paid</button>
+          <button class="secondary-btn" id="exportPayout"><i data-lucide="download"></i>Export payout log</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="view-container" id="employeesView"></section>
+    <section class="view-container" id="historyView"></section>
+  </main>
+
+  <div class="bulk-bar" id="bulkBar"><button class="primary-btn" id="bulkButton">Log 26 days for all</button></div>
+
+  <div class="modal-backdrop" id="employeeModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle">Add employee</h2><button class="icon-btn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="employeeForm">
+        <div class="modal-body">
+          <div class="field"><label for="employeeName">Employee name</label><input id="employeeName" required placeholder="Enter full name"></div>
+          <div class="field"><label for="employeeRole">Role</label><input id="employeeRole" value="General labourer" placeholder="Role"></div>
+          <div class="field"><label for="employeeRate">Daily rate (UGX)</label><input id="employeeRate" type="number" min="0" value="5000" required></div>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn"><i data-lucide="user-plus"></i>Add employee</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
