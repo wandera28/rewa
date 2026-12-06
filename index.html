@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payroll UGX</title>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --teal: #089c86;
+      --teal-dark: #087c6b;
+      --ink: #182130;
+      --muted: #667085;
+      --line: #dfe4e8;
+      --surface: #f7f9fb;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: #fff;
+      color: var(--ink);
+      font-family: "Aptos", "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .topbar {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: white;
+      display: grid;
+      place-items: center;
+    }
+    .brand-icon svg { width: 23px; height: 23px; }
+    .brand strong { display: block; font-size: 18px; line-height: 1.15; }
+    .brand span { display: block; margin-top: 3px; color: #667085; font-size: 14px; }
+
+    .month-select {
+      width: 188px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      color: #263142;
+      padding: 0 14px;
+      font: inherit;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .tabs {
+      height: 55px;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--line);
+      background: white;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      color: #667085;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font: inherit;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .tab svg { width: 20px; height: 20px; }
+    .tab.active {
+      color: var(--teal-dark);
+      box-shadow: inset 0 -3px 0 var(--teal);
+      background: #f1faf8;
+    }
+
+    main { max-width: 1365px; margin: 0 auto; padding: 24px 20px 96px; }
+    .page-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 7px; font-size: 32px; line-height: 1.1; }
+    .subtitle { margin: 0; color: #667085; font-size: 18px; }
+
+    button { font: inherit; }
+    .primary-btn {
+      height: 49px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--teal);
+      color: white;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary-btn:hover { background: var(--teal-dark); }
+    .primary-btn svg { width: 20px; height: 20px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      min-height: 104px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      background: white;
+    }
+    .stat-label {
+      color: #667085;
+      font-size: 14px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .stat-value { margin: 0 0 7px; font-size: 36px; line-height: 1; font-weight: 800; color: #192434; }
+    .stat-value.teal { color: var(--teal); }
+    .stat-note { margin: 0; color: #667085; }
+
+    .work-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; }
+    .employee-list { display: grid; gap: 12px; }
+    .employee-card, .summary-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+    .employee-card { min-height: 160px; padding: 18px 20px; }
+    .employee-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .employee-info { display: flex; align-items: center; gap: 13px; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #dff4ef; color: var(--teal-dark);
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .employee-name { margin: 0 0 4px; font-weight: 800; }
+    .employee-role { margin: 0; color: #667085; font-size: 14px; }
+    .pay-info { text-align: right; }
+    .pay-info strong { display: block; font-size: 17px; }
+    .pay-info span { color: #667085; font-size: 13px; }
+
+    .day-control { margin-top: 18px; }
+    .day-control label { display: block; color: #667085; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .stepper { display: flex; height: 44px; }
+    .stepper button {
+      width: 44px; border: 1px solid var(--line); background: #fff; color: #667085;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .stepper button:first-child { border-radius: 7px 0 0 7px; }
+    .stepper button:last-child { border-radius: 0 7px 7px 0; }
+    .stepper button svg { width: 17px; height: 17px; }
+    .stepper input {
+      width: 64px; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+      text-align: center; font: inherit; font-weight: 800; color: #1c2635;
+    }
+
+    .summary-card { overflow: hidden; }
+    .summary-head {
+      height: 72px; display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 17px 20px; border-bottom: 1px solid var(--line);
+    }
+    .summary-head h2 { margin: 0 0 4px; font-size: 17px; }
+    .summary-head p { margin: 0; color: #667085; font-size: 13px; }
+    .status { color: #9a6700; background: #fff7df; border-radius: 12px; padding: 5px 10px; font-size: 12px; }
+    .status.paid { color: #087c6b; background: #e1f5ef; }
+    .summary-lines { padding: 16px 20px 12px; }
+    .summary-line { display: flex; justify-content: space-between; align-items: center; height: 42px; color: #667085; }
+    .summary-line strong { color: #263142; }
+    .net { margin: 4px 20px 18px; padding: 18px 0 0; border-top: 1px solid var(--line); }
+    .net span { display: block; color: var(--teal-dark); font-size: 13px; font-weight: 800; text-transform: uppercase; }
+    .net strong { display: block; margin-top: 7px; font-size: 32px; }
+    .summary-actions { padding: 0 20px 20px; display: grid; gap: 10px; }
+    .secondary-btn {
+      height: 48px; border: 1px solid var(--line); border-radius: 7px; background: white;
+      display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; color: #263142;
+    }
+    .secondary-btn svg { width: 17px; height: 17px; }
+
+    .bulk-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 72px;
+      background: white; border-top: 1px solid var(--line); display: flex;
+      align-items: center; justify-content: center; padding: 0 20px; z-index: 20;
+    }
+    .bulk-inner { width: 100%; max-width: 1280px; }
+    .bulk-btn { width: 100%; height: 48px; }
+
+    .view-container { display: none; }
+    .view-container.visible { display: block; }
+    .management-table { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .management-row {
+      min-height: 76px; display: grid; grid-template-columns: minmax(180px, 1fr) 180px 160px 44px;
+      align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: white;
+    }
+    .management-row:last-child { border-bottom: 0; }
+    .management-row.header { min-height: 48px; background: #f7f9fb; color: #667085; font-size: 13px; font-weight: 800; }
+    .employee-cell { display: flex; align-items: center; gap: 12px; }
+    .employee-cell strong { display: block; }
+    .employee-cell span { color: #667085; font-size: 13px; }
+    .icon-btn { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 7px; background: white; color: #667085; display: grid; place-items: center; cursor: pointer; }
+    .icon-btn.danger:hover { color: #b42318; border-color: #fda29b; }
+    .icon-btn svg { width: 18px; height: 18px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(18, 28, 40, .38);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(440px, 100%); border-radius: 8px; background: white; box-shadow: 0 20px 50px rgba(18, 28, 40, .22); }
+    .modal-head { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid var(--line); }
+    .modal-head h2 { margin: 0; font-size: 20px; }
+    .modal-body { padding: 20px; display: grid; gap: 14px; }
+    .field label { display: block; margin-bottom: 7px; color: #667085; font-size: 13px; font-weight: 800; }
+    .field input { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 7px; padding: 0 12px; font: inherit; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 0 20px 20px; }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 88px; background: #18332e; color: white;
+      border-radius: 7px; padding: 12px 16px; opacity: 0; transform: translateY(8px); transition: .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .summary-card { order: 2; }
+    }
+    @media (max-width: 600px) {
+      .management-row { grid-template-columns: minmax(120px, 1fr) 100px 40px; }
+      .management-row.header span:nth-child(2) { display: none; }
+      .management-row > :nth-child(2) { display: none; }
+      .management-row.header > :nth-child(3) { display: none; }
+    }
+    @media (max-width: 600px) {
+      .topbar { height: 68px; }
+      .brand-icon { width: 38px; height: 38px; }
+      .month-select { width: 154px; font-size: 14px; }
+      .tabs { overflow-x: auto; }
+      .tab { padding: 0 10px; }
+      main { padding: 20px 14px 88px; }
+      .page-heading { align-items: flex-end; }
+      h1 { font-size: 28px; }
+      .subtitle { max-width: 220px; font-size: 15px; }
+      .page-heading .primary-btn { width: 48px; padding: 0; }
+      .page-heading .primary-btn span { display: none; }
+      .stat { min-height: 96px; }
+      .employee-row { align-items: flex-start; }
+      .pay-info strong { font-size: 15px; }
+      .pay-info span { white-space: nowrap; }
+      .bulk-bar { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><i data-lucide="banknote"></i></div>
+      <div><strong>Payroll UGX</strong><span>Site crew payroll</span></div>
+    </div>
+    <select class="month-select" aria-label="Payroll month">
+      <option>December 2026</option>
+      <option>November 2026</option>
+      <option>October 2026</option>
+    </select>
+  </header>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-tab="Payroll"><i data-lucide="clipboard-list"></i> Payroll</button>
+    <button class="tab" data-tab="Employees"><i data-lucide="users"></i> Employees</button>
+    <button class="tab" data-tab="History"><i data-lucide="history"></i> History</button>
+  </nav>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <h1 id="pageTitle">Payroll</h1>
+        <p class="subtitle">Enter the days each person worked on site in December 2026.</p>
+      </div>
+      <button class="primary-btn" id="saveBtn"><i data-lucide="save"></i><span>Save payroll</span></button>
+    </div>
+
+    <section class="stats">
+      <article class="stat">
+        <p class="stat-label">Total monthly payroll</p>
+        <p class="stat-value teal" id="totalPayroll">UGX 0</p>
+        <p class="stat-note">1 employee</p>
+      </article>
+      <article class="stat">
+        <p class="stat-label">Days worked</p>
+        <p class="stat-value" id="daysTop">0</p>
+        <p class="stat-note">across the team</p>
+      </article>
+      <article class="stat">
+        <p class="stat-label">Unpaid balance</p>
+        <p class="stat-value" id="unpaidTop">UGX 0</p>
+        <p class="stat-note">Awaiting payout</p>
+      </article>
+    </section>
+
+    <section class="work-grid" id="payrollView">
+      <div class="employee-list" id="employeeList"></div>
+
+      <aside class="summary-card">
+        <div class="summary-head">
+          <div><h2>Payout summary</h2><p id="summaryMonth">December 2026</p></div>
+          <span class="status" id="statusBadge">Pending</span>
+        </div>
+        <div class="summary-lines">
+          <div class="summary-line"><span>Employees on payroll</span><strong id="employeeCount">0</strong></div>
+          <div class="summary-line"><span>Days logged</span><strong id="daysLogged">0 days</strong></div>
+          <div class="summary-line"><span>Gross pay</span><strong id="grossPay">UGX 0</strong></div>
+        </div>
+        <div class="net"><span>Net payable</span><strong id="netPay">UGX 0</strong></div>
+        <div class="summary-actions">
+          <button class="primary-btn" id="paidBtn"><i data-lucide="check"></i> Mark as paid</button>
+          <button class="secondary-btn" id="exportPayout"><i data-lucide="download"></i> Export payout log</button>
+        </div>
+      </aside>
+    </section>
+    <section class="view-container" id="employeeView"></section>
+    <section class="view-container" id="historyView"></section>
+  </main>
+
+  <div class="bulk-bar">
+    <div class="bulk-inner"><button class="primary-btn bulk-btn" id="bulkBtn">Log 26 days for all</button></div>
+  </div>
+  <div class="modal-backdrop" id="employeeModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle">
+      <div class="modal-head"><h2 id="employeeModalTitle">Add employee</h2><button class="icon-btn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="employeeForm">
+        <div class="modal-body">
+          <div class="field"><label for="employeeName">Employee name</label><input id="employeeName" required placeholder="Enter full name" /></div>
+          <div class="field"><label for="employeeRole">Role</label><input id="employeeRole" value="General labourer" placeholder="General labourer" /></div>
+          <div class="field"><label for="employeeRate">Daily rate (UGX)</label><input id="employeeRate" type="number" min="0" value="5000" required /></div>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn"><i data-lucide="user-plus"></i> Add employee</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast">Payroll saved</div>
+
+  <script>
+    const monthSelect = document.querySelector('.month-select');
+    let payrollEmployees = [];
+    let activeTab = 'Payroll';
+
+    function ugx(value) {
+      return 'UGX ' + Number(value).toLocaleString('en-US');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function refreshIcons() {
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updatePayrollTotals() {
+      let totalDays = 0;
+      let grossPay = 0;
+      let activeEmployees = 0;
+
+      payrollEmployees.forEach((employee) => {
+        const days = Number(employee.days) || 0;
+        totalDays += days;
+        if (days > 0) activeEmployees += 1;
+        grossPay += days * employee.daily_rate;
+      });
+
+      document.querySelector('.stats .stat:first-child .stat-note').textContent = activeEmployees + (activeEmployees === 1 ? ' employee' : ' employees');
+      document.getElementById('totalPayroll').textContent = ugx(grossPay);
+      document.getElementById('daysTop').textContent = totalDays;
+      document.getElementById('unpaidTop').textContent = ugx(grossPay);
+      document.getElementById('employeeCount').textContent = activeEmployees;
+      document.getElementById('daysLogged').textContent = totalDays + (totalDays === 1 ? ' day' : ' days');
+      document.getElementById('grossPay').textContent = ugx(grossPay);
+      document.getElementById('netPay').textContent = ugx(grossPay);
+    }
+
+    function renderPayroll() {
+      const list = document.getElementById('employeeList');
+      if (!payrollEmployees.length) {
+        list.innerHTML = '<article class="employee-card"><p class="employee-name">No employees yet</p><p class="employee-role">Add an employee to start a payroll.</p></article>';
+        updatePayrollTotals();
+        refreshIcons();
+        return;
+      }
+
+      list.innerHTML = payrollEmployees.map((employee) => {
+        const initial = employee.name.charAt(0).toUpperCase();
+        const pay = employee.days * employee.daily_rate;
+        return `
+          <article class="employee-card" data-id="${employee.id}">
+            <div class="employee-row">
+              <div class="employee-info">
+                <div class="avatar">${initial}</div>
+                <div><p class="employee-name">${escapeHtml(employee.name)}</p><p class="employee-role">${escapeHtml(employee.role)}</p></div>
+              </div>
+              <div class="pay-info"><strong class="employee-pay">${ugx(pay)}</strong><span>${ugx(employee.daily_rate)} / day</span></div>
+            </div>
+            <div class="day-control">
+              <label>Days worked</label>
+              <div class="stepper">
+                <button class="minus-btn" aria-label="Remove a day from ${escapeHtml(employee.name)}"><i data-lucide="minus"></i></button>
+                <input class="days-input" type="number" min="0" max="31" value="${employee.days}" aria-label="Days worked for ${escapeHtml(employee.name)}" />
+                <button class="plus-btn" aria-label="Add a day to ${escapeHtml(employee.name)}"><i data-lucide="plus"></i></button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      list.querySelectorAll('.employee-card').forEach((card) => {
+        const id = Number(card.dataset.id);
+        const employee = payrollEmployees.find((item) => item.id === id);
+        const input = card.querySelector('.days-input');
+
+        card.querySelector('.minus-btn').addEventListener('click', () => {
+          employee.days = Math.max(0, (Number(employee.days) || 0) - 1);
+          input.value = employee.days;
+          card.querySelector('.employee-pay').textContent = ugx(employee.days * employee.daily_rate);
+          updatePayrollTotals();
+        });
+        card.querySelector('.plus-btn').addEventListener('click', () => {
+          employee.days = Math.min(31, (Number(employee.days) || 0) + 1);
+          input.value = employee.days;
+          card.querySelector('.employee-pay').textContent = ugx(employee.days * employee.daily_rate);
+          updatePayrollTotals();
+        });
+        input.addEventListener('input', () => {
+          employee.days = Math.max(0, Math.min(31, Number(input.value) || 0));
+          card.querySelector('.employee-pay').textContent = ugx(employee.days * employee.daily_rate);
+          updatePayrollTotals();
+        });
+      });
+
+      updatePayrollTotals();
+      refreshIcons();
+    }
+
+    function escapeHtml(value) {
+      const node = document.createElement('span');
+      node.textContent = value;
+      return node.innerHTML;
+    }
+
+    async function loadPayroll() {
+      const month = monthSelect.value;
+      const response = await fetch('/api/payroll?month=' + encodeURIComponent(month));
+      const data = await response.json();
+      payrollEmployees = data.employees.map((employee) => ({ ...employee, days: Number(employee.days), status: employee.status }));
+      document.getElementById('summaryMonth').textContent = month;
+      document.querySelector('.subtitle').textContent = 'Enter the days each person worked on site in ' + month + '.';
+      const allPaid = payrollEmployees.length > 0 && payrollEmployees.every((employee) => employee.status === 'Paid');
+      const badge = document.getElementById('statusBadge');
+      badge.textContent = allPaid ? 'Paid' : 'Pending';
+      badge.classList.toggle('paid', allPaid);
+      renderPayroll();
+    }
+
+    async function savePayroll(status) {
+      const month = monthSelect.value;
+      const response = await fetch('/api/payroll?month=' + encodeURIComponent(month), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status,
+          entries: payrollEmployees.map((employee) => ({ employee_id: employee.id, days: employee.days }))
+        })
+      });
+      if (!response.ok) throw new Error('Could not save payroll');
+      await loadPayroll();
+    }
+
+    async function renderEmployees() {
+      const response = await fetch('/api/employees');
+      const data = await response.json();
+      const container = document.getElementById('employeeView');
+      container.innerHTML = `
+        <div class="management-table">
+          <div class="management-row header"><span>Employee</span><span>Role</span><span>Daily rate</span><span></span></div>
+          ${data.employees.map((employee) => `
+            <div class="management-row">
+              <div class="employee-cell"><div class="avatar">${employee.name.charAt(0).toUpperCase()}</div><div><strong>${escapeHtml(employee.name)}</strong></div></div>
+              <span>${escapeHtml(employee.role)}</span>
+              <strong>${ugx(employee.daily_rate)}</strong>
+              <button class="icon-btn danger delete-employee" data-id="${employee.id}" aria-label="Delete ${escapeHtml(employee.name)}"><i data-lucide="trash-2"></i></button>
+            </div>`).join('')}
+        </div>`;
+
+      container.querySelectorAll('.delete-employee').forEach((button) => {
+        button.addEventListener('click', async () => {
+          if (!confirm('Delete this employee and their payroll records?')) return;
+          await fetch('/api/employees/' + button.dataset.id, { method: 'DELETE' });
+          await renderEmployees();
+          await loadPayroll();
+          showToast('Employee deleted');
+        });
+      });
+      refreshIcons();
+    }
+
+    async function renderHistory() {
+      const response = await fetch('/api/history');
+      const data = await response.json();
+      const container = document.getElementById('historyView');
+      container.innerHTML = `
+        <div class="management-table">
+          <div class="management-row header"><span>Month</span><span>Status</span><span>Gross pay</span><span></span></div>
+          ${data.history.length ? data.history.map((record) => `
+            <div class="management-row"><strong>${escapeHtml(record.month)}</strong><span>${escapeHtml(record.status)}</span><strong>${ugx(record.gross_pay)}</strong><span>${record.employee_count} employees</span></div>`).join('') : '<div class="management-row"><span>No saved payroll yet</span></div>'}
+        </div>`;
+    }
+
+    document.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click', async () => {
+      activeTab = tab.dataset.tab;
+      document.querySelectorAll('.tab').forEach((item) => item.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('pageTitle').textContent = activeTab;
+      document.querySelector('.stats').hidden = activeTab !== 'Payroll';
+      document.getElementById('payrollView').style.display = activeTab === 'Payroll' ? 'grid' : 'none';
+      document.querySelector('.bulk-bar').style.display = activeTab === 'Payroll' ? 'flex' : 'none';
+      document.getElementById('employeeView').classList.toggle('visible', activeTab === 'Employees');
+      document.getElementById('historyView').classList.toggle('visible', activeTab === 'History');
+
+      const saveButton = document.getElementById('saveBtn');
+      if (activeTab === 'Payroll') {
+        saveButton.innerHTML = '<i data-lucide="save"></i><span>Save payroll</span>';
+        saveButton.onclick = async () => {
+          await savePayroll('Pending');
+          showToast('Payroll saved');
+        };
+      } else if (activeTab === 'Employees') {
+        saveButton.innerHTML = '<i data-lucide="user-plus"></i><span>Add employee</span>';
+        saveButton.onclick = () => openEmployeeModal();
+        await renderEmployees();
+      } else {
+        saveButton.innerHTML = '<i data-lucide="download"></i><span>Export</span>';
+        saveButton.onclick = exportHistory;
+        await renderHistory();
+      }
+      refreshIcons();
+    }));
+
+    monthSelect.addEventListener('change', loadPayroll);
+
+    document.getElementById('bulkBtn').addEventListener('click', () => {
+      payrollEmployees.forEach((employee) => { employee.days = 26; });
+      renderPayroll();
+    });
+
+    document.getElementById('paidBtn').addEventListener('click', async () => {
+      await savePayroll('Paid');
+      const badge = document.getElementById('statusBadge');
+      badge.textContent = 'Paid';
+      badge.classList.add('paid');
+      showToast('Marked as paid');
+    });
+
+    document.getElementById('exportPayout').addEventListener('click', exportPayroll);
+
+    function exportPayroll() {
+      const month = monthSelect.value;
+      const rows = [['Employee', 'Role', 'Days', 'Daily rate', 'Gross pay'], ...payrollEmployees.map((employee) => [employee.name, employee.role, employee.days, employee.daily_rate, employee.days * employee.daily_rate])];
+      downloadCsv(month.replace(/\s+/g, '-') + '-payout.csv', rows);
+    }
+
+    function exportHistory() {
+      fetch('/api/history').then((response) => response.json()).then((data) => {
+        const rows = [['Month', 'Status', 'Employees', 'Days', 'Gross pay'], ...data.history.map((record) => [record.month, record.status, record.employee_count, record.total_days, record.gross_pay])];
+        downloadCsv('payroll-history.csv', rows);
+      });
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = rows.map((row) => row.map((value) => '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openEmployeeModal() {
+      document.getElementById('employeeModal').classList.add('open');
+      document.getElementById('employeeName').focus();
+    }
+
+    function closeEmployeeModal() {
+      document.getElementById('employeeModal').classList.remove('open');
+      document.getElementById('employeeForm').reset();
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closeEmployeeModal);
+    document.getElementById('cancelModal').addEventListener('click', closeEmployeeModal);
+    document.getElementById('employeeModal').addEventListener('click', (event) => {
+      if (event.target.id === 'employeeModal') closeEmployeeModal();
+    });
+
+    document.getElementById('employeeForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const response = await fetch('/api/employees', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('employeeName').value,
+          role: document.getElementById('employeeRole').value,
+          daily_rate: Number(document.getElementById('employeeRate').value)
+        })
+      });
+      if (!response.ok) {
+        const data = await response.json();
+        showToast(data.error || 'Could not add employee');
+        return;
+      }
+      closeEmployeeModal();
+      await renderEmployees();
+      await loadPayroll();
+      showToast('Employee added');
+    });
+
+    document.getElementById('saveBtn').onclick = async () => {
+      await savePayroll('Pending');
+      showToast('Payroll saved');
+    };
+
+    refreshIcons();
+    loadPayroll();
+  </script>
+</body>
+</html>
