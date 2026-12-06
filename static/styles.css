@@ -1,0 +1,64 @@
+:root { --green:#087f6d; --green-dark:#076858; --green-soft:#e8f5f1; --ink:#17212d; --muted:#667085; --line:#dde3e8; --amber:#9a6700; }
+* { box-sizing:border-box; }
+body { margin:0; min-width:320px; color:var(--ink); background:#fff; font-family:"Aptos","Segoe UI",sans-serif; letter-spacing:0; }
+button,input,select { font:inherit; }
+.topbar { height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; border-bottom:1px solid var(--line); }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-mark { width:42px; height:42px; display:grid; place-items:center; border-radius:8px; background:var(--green); color:#fff; }
+.brand-mark svg { width:23px; height:23px; }
+.brand strong,.brand span { display:block; }
+.brand strong { font-size:18px; line-height:1.1; }
+.brand span { margin-top:3px; color:var(--muted); font-size:14px; }
+.month-select { width:188px; height:44px; border:1px solid var(--line); border-radius:7px; background:#fff; padding:0 14px; color:#263142; }
+.tabs { height:55px; display:flex; align-items:stretch; gap:6px; padding:0 20px; border-bottom:1px solid var(--line); }
+.tab { border:0; background:transparent; color:var(--muted); padding:0 16px; display:flex; align-items:center; gap:9px; cursor:pointer; }
+.tab svg { width:20px; height:20px; }
+.tab.active { color:var(--green-dark); background:#f1faf8; box-shadow:inset 0 -3px var(--green); }
+main { max-width:1365px; margin:0 auto; padding:24px 20px 96px; }
+.page-heading { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:20px; }
+h1 { margin:0 0 7px; font-size:32px; line-height:1.1; }
+.page-heading p { margin:0; color:var(--muted); font-size:18px; }
+.primary-btn { min-height:49px; border:0; border-radius:8px; background:var(--green); color:#fff; padding:0 20px; display:inline-flex; align-items:center; justify-content:center; gap:9px; font-weight:800; cursor:pointer; }
+.primary-btn:hover { background:var(--green-dark); }
+.primary-btn svg { width:20px; height:20px; }
+.stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:16px; }
+.stat { min-height:104px; border:1px solid var(--line); border-radius:8px; padding:20px; }
+.stat p { margin:0 0 12px; color:var(--muted); font-size:14px; text-transform:uppercase; font-weight:800; }
+.stat strong { display:block; margin-bottom:7px; font-size:36px; line-height:1; }
+.stat strong.teal { color:var(--green); }
+.stat span { color:var(--muted); }
+.payroll-layout { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:16px; }
+.employee-list { display:grid; gap:12px; }
+.employee-card,.summary-card { border:1px solid var(--line); border-radius:8px; background:#fff; }
+.employee-card { min-height:160px; padding:18px 20px; }
+.employee-row { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.employee-info { display:flex; align-items:center; gap:13px; }
+.avatar { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--green-soft); color:var(--green-dark); font-weight:800; }
+.employee-name { margin:0 0 4px; font-weight:800; }
+.employee-role { margin:0; color:var(--muted); font-size:14px; }
+.pay-info { text-align:right; }
+.pay-info strong { display:block; font-size:17px; }
+.pay-info span { color:var(--muted); font-size:13px; }
+.day-control { margin-top:18px; }
+.day-control label { display:block; margin-bottom:8px; color:var(--muted); font-size:13px; font-weight:800; }
+.stepper { display:flex; height:44px; }
+.stepper button { width:44px; border:1px solid var(--line); background:#fff; color:var(--muted); display:grid; place-items:center; cursor:pointer; }
+.stepper button:first-child { border-radius:7px 0 0 7px; }.stepper button:last-child { border-radius:0 7px 7px 0; }
+.stepper button svg { width:17px; height:17px; }
+.stepper input { width:64px; border:0; border-left:1px solid var(--line); border-right:1px solid var(--line); text-align:center; font-weight:800; }
+.summary-card { overflow:hidden; align-self:start; }
+.summary-head { height:72px; display:flex; justify-content:space-between; padding:17px 20px; border-bottom:1px solid var(--line); }
+.summary-head h2 { margin:0 0 4px; font-size:17px; }.summary-head p { margin:0; color:var(--muted); font-size:13px; }
+.status { height:max-content; color:var(--amber); background:#fff7df; border-radius:12px; padding:5px 10px; font-size:12px; }.status.paid { color:var(--green-dark); background:#e1f5ef; }
+.summary-lines { padding:16px 20px 12px; }.summary-lines div { height:42px; display:flex; align-items:center; justify-content:space-between; color:var(--muted); }
+.net { margin:4px 20px 18px; padding-top:18px; border-top:1px solid var(--line); }.net span { display:block; color:var(--green-dark); font-size:13px; font-weight:800; text-transform:uppercase; }.net strong { display:block; margin-top:7px; font-size:32px; }
+.summary-actions { display:grid; gap:10px; padding:0 20px 20px; }.secondary-btn { min-height:48px; border:1px solid var(--line); border-radius:7px; background:#fff; display:flex; align-items:center; justify-content:center; gap:9px; color:#263142; cursor:pointer; }.secondary-btn svg { width:17px; height:17px; }
+.bulk-bar { position:fixed; left:0; right:0; bottom:0; height:72px; display:flex; align-items:center; padding:0 20px; border-top:1px solid var(--line); background:#fff; z-index:20; }.bulk-bar .primary-btn { width:min(1280px,100%); margin:0 auto; }
+.view-container { display:none; }.view-container.visible { display:block; }
+.management-table { border:1px solid var(--line); border-radius:8px; overflow:hidden; }.management-row { min-height:76px; display:grid; grid-template-columns:minmax(180px,1fr) 180px 160px 44px; align-items:center; gap:16px; padding:12px 16px; border-bottom:1px solid var(--line); background:#fff; }.management-row:last-child { border-bottom:0; }.management-row.header { min-height:48px; background:#f7f9fb; color:var(--muted); font-size:13px; font-weight:800; }
+.employee-cell { display:flex; align-items:center; gap:12px; }.icon-btn { width:40px; height:40px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--muted); display:grid; place-items:center; cursor:pointer; }.icon-btn.danger:hover { color:#b42318; border-color:#fda29b; }.icon-btn svg { width:18px; height:18px; }
+.modal-backdrop { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(18,28,40,.38); }.modal-backdrop.open { display:flex; }.modal { width:min(440px,100%); border-radius:8px; background:#fff; box-shadow:0 20px 50px rgba(18,28,40,.22); }.modal-head { height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; border-bottom:1px solid var(--line); }.modal-head h2 { margin:0; font-size:20px; }.modal-body { display:grid; gap:14px; padding:20px; }.field label { display:block; margin-bottom:7px; color:var(--muted); font-size:13px; font-weight:800; }.field input { width:100%; height:44px; border:1px solid var(--line); border-radius:7px; padding:0 12px; }.modal-actions { display:flex; justify-content:flex-end; gap:10px; padding:0 20px 20px; }
+.toast { position:fixed; right:20px; bottom:88px; border-radius:7px; background:#18332e; color:#fff; padding:12px 16px; opacity:0; transform:translateY(8px); transition:.2s; }.toast.show { opacity:1; transform:translateY(0); }
+.empty-state { min-height:150px; border:1px solid var(--line); border-radius:8px; display:grid; place-items:center; color:var(--muted); text-align:center; }
+@media (max-width:900px) { .stats { grid-template-columns:1fr; }.payroll-layout { grid-template-columns:1fr; } }
+@media (max-width:600px) { .topbar { height:68px; }.brand-mark { width:38px;height:38px; }.month-select { width:154px;font-size:14px; }.tabs { overflow-x:auto; }.tab { padding:0 10px; } main { padding:20px 14px 88px; } h1 { font-size:28px; }.page-heading p { max-width:220px;font-size:15px; }.page-heading .primary-btn { width:48px;padding:0; }.page-heading .primary-btn span { display:none; }.management-row { grid-template-columns:minmax(120px,1fr) 100px 40px; }.management-row.header span:nth-child(2),.management-row>.role-cell { display:none; }.bulk-bar { padding:0 14px; } }
